@@ -1,6 +1,7 @@
 extends Node
 ## A [ConfigFile] wrapper for loading and saving settings.
 
+signal reload_requested
 signal loaded
 signal save_requested
 signal saved
@@ -91,6 +92,7 @@ func save() -> void:
 
 ## Reloads the [member config] from [constant SETTINGS_FILE_PATH].
 func reload() -> void:
+	reload_requested.emit()
 	if FileAccess.file_exists(SETTINGS_FILE_PATH):
 		print("Reloading Settings")
 		config.load(SETTINGS_FILE_PATH)

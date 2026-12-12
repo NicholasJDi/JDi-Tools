@@ -14,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0xm2m")
 
-[node name="DialogBox" type="Control" parent="." unique_id=1868365227]
+[node name="DialogBox" type="Control" parent="." unique_id=1868365227 node_paths=PackedStringArray("label", "stream_player")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +22,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_0xm2m")
+label = NodePath("RichTextLabel")
+stream_player = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://dsp1fyk1yugtb"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="DialogBox" unique_id=1075424246]
@@ -35,13 +37,15 @@ text = "Text mehehe"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogBox" unique_id=704658259]
 
-[node name="DialogBubble" type="Control" parent="." unique_id=323316683]
+[node name="DialogBubble" type="Control" parent="." unique_id=323316683 node_paths=PackedStringArray("label", "stream_player")]
 anchors_preset = 0
 offset_left = 433.0
 offset_top = 298.0
 offset_right = 433.0
 offset_bottom = 298.0
 script = ExtResource("3_h2yge")
+label = NodePath("RichTextLabel")
+stream_player = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://bhpm35buddo18"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="DialogBubble" unique_id=338606410]
@@ -70,7 +74,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_1bvp3")
 action = "test"
-clip_text = false
+include_deadzone = true
+locked = true
 metadata/_custom_type_script = "uid://dfocmvvvxp1o8"
 
 [node name="Button" type="Button" parent="." unique_id=1090672833]
@@ -79,3 +84,18 @@ offset_left = 40.0
 offset_top = 27.0
 offset_right = 327.0
 offset_bottom = 185.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2136752202]
+layout_mode = 0
+offset_right = 278.0
+offset_bottom = 40.0
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=1872166525]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="Label" type="Label" parent="." unique_id=629944289]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
